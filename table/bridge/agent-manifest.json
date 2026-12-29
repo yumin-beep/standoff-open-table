@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "open_table"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

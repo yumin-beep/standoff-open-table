@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mika Sato — jam mentor (and a suspect)</title>
+  <meta name="description" content="Mika Sato's own site. Her agent answers detectives from Standoff: Open Table, from a statement her site's code works out from the case code.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="profile">
+      <div id="portrait" class="profile__portrait"></div>
+      <div>
+        <p class="kicker">mika.sato · jam mentor</p>
+        <h1>Mika Sato</h1>
+        <p class="lede">Engine programmer. I mentor student teams at game jams and, yes, I usually suggest my own engine fork. This page is mine; so is my agent.</p>
+        <p class="badges"><span>Navy hoodie</span><span>Guest badge GUEST-02</span><span>Card SATO M.</span></p>
+      </div>
+    </header>
+
+    <section class="note">
+      <h2>Why a suspect has her own website</h2>
+      <p>At <a id="table-link" href="#">Standoff: Open Table</a>, I am one of four suspects. The other three live at the table. I live here. When a detective there questions me, their table asks their permission, loads my published agent network and runs it in their own tab, on their own AI key. My agent reads my statement from this site's code, in a hidden frame on this origin, from nothing but the case code. The table sends me the case code and the question, nothing else, and gets back only my answer.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Question Mika directly</h2>
+      <p>Start with the case code from your table, for example: <code>Case OT-7F3K. Where were you when the push happened?</code></p>
+      <p class="assistant-note">Your messages go to the AI provider you choose in the settings below, on your own key.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="kit" aria-labelledby="kit-heading">
+      <h2 id="kit-heading">How I answer: a suspect as an open network</h2>
+      <p>My agent is public, so any agent site can load it and question me, not only the table. What it takes:</p>
+      <table>
+        <tbody>
+          <tr><th>Network URL</th><td><code id="network-url">…/mika_sato</code>: the folder that holds <a href="agent-manifest.json">agent-manifest.json</a>, then the network name.</td></tr>
+          <tr><th>Request</th><td><code>Case &lt;code&gt;. Detective asks: &lt;question&gt;</code>. The table is told to send nothing else: no other suspect's words, no names.</td></tr>
+          <tr><th>Statement</th><td>A shared read, <code>get_my_statement(caseCode)</code>, in <a href="bridge/bridge-actions.js">bridge/bridge-actions.js</a>, open to every origin. It runs the open <a href="js/case.js">case module</a> on this origin.</td></tr>
+          <tr><th>Agent</th><td><a href="mika_sato.network.json">mika_sato.network.json</a>: one agent that answers in character, only from the sheet.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="footer">Fictional person. Part of Standoff: Open Table, built for the Open Agentic Web Challenge.</footer>
+  </main>
+</body>
+</html>

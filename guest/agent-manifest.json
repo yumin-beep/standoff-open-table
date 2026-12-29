@@ -1,0 +1,76 @@
+{
+  "brand": "Mika Sato",
+  "networks": [
+    {
+      "name": "mika_sato",
+      "front_man": "mika_sato",
+      "hocon": "./mika_sato.network.json",
+      "description": "Mika Sato, visiting jam mentor and a suspect at Standoff: Open Table. Give her a case code and a question.",
+      "tags": [
+        "agentified-website",
+        "game",
+        "whodunit-suspect"
+      ],
+      "sample_queries": [
+        "Case OT-7F3K. Detective asks: where were you when the push happened?",
+        "Case OT-7F3K. Detective asks: did you see anyone near the club room?",
+        "Case OT-7F3K. Detective asks: what do you think of the team?",
+        "Did you do it?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Mika calls no other site. Any table may call her."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "mika_sato",
+    "front_man": "mika_sato",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#253a63"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "mika_sato",
+        "front_man": "mika_sato",
+        "aliases": [
+          "mika_sato"
+        ],
+        "url": "mika_sato"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_my_statement"
+    ]
+  }
+}

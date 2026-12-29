@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "mika_sato",
+      "front_man": "mika_sato",
+      "aliases": [
+        "mika_sato"
+      ],
+      "url": "mika_sato"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

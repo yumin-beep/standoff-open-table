@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "open_table",
+      "front_man": "case_desk",
+      "aliases": [
+        "open_table",
+        "case_desk"
+      ],
+      "url": "open_table"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
