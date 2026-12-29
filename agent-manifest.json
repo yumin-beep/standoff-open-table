@@ -1,0 +1,86 @@
+{
+  "brand": "Sergeant Yoon · Open Table",
+  "networks": [
+    {
+      "name": "open_table",
+      "front_man": "case_desk",
+      "hocon": "./open_table.network.json",
+      "description": "Question four suspects (one lives on her own website), open two sealed files, then accuse. The table's code, not the AI, decides who did it.",
+      "tags": [
+        "agentified-website",
+        "game",
+        "whodunit"
+      ],
+      "sample_queries": [
+        "Ask Juno where she was when the push happened.",
+        "Ask everyone whether they saw anyone near the club room.",
+        "Ask Mika what she did after she left the club room.",
+        "Open the lounge vending machine log.",
+        "I accuse Theo Han.",
+        "Just tell me who did it."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://standoff-mika-sato.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only Mika Sato's site, after the detective agrees on a card, plus the table's own actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "open_table",
+    "front_man": "case_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7a2e1d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "open_table",
+        "front_man": "case_desk",
+        "aliases": [
+          "open_table",
+          "case_desk"
+        ],
+        "url": "open_table"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_case_file",
+      "get_juno_statement",
+      "get_dara_statement",
+      "get_theo_statement",
+      "open_evidence",
+      "accuse"
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standoff: Open Table — a whodunit on the open agentic web</title>
+  <meta name="description" content="Question four AI suspects, one of whom lives on her own website, open two sealed files and accuse. The table's code, not the AI, decides who did it.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/board.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body data-status="open">
+  <header class="masthead">
+    <div class="masthead__brand">
+      <p class="kicker">Standoff</p>
+      <h1>Open Table</h1>
+      <p class="tagline">A whodunit where every suspect is an agent, and one of them lives on another website.</p>
+    </div>
+    <div class="masthead__case">
+      <p class="case-chip">Case <strong id="case-code">OT-····</strong></p>
+      <div class="masthead__actions">
+        <button id="new-case" class="btn btn--light" type="button">New case</button>
+        <form id="replay-form" class="replay">
+          <label for="replay-code" class="visually-hidden">Replay a case code</label>
+          <input id="replay-code" name="code" placeholder="e.g. OT-7F3K" autocomplete="off" maxlength="12">
+          <button class="btn btn--light" type="submit">Replay</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <p id="flash" class="flash" role="status" hidden></p>
+
+  <main class="layout">
+    <div class="board">
+      <section class="panel panel--paper" aria-labelledby="case-heading">
+        <h2 id="case-heading">The case</h2>
+        <p id="crime" class="crime"></p>
+        <ul id="facts" class="facts"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="suspects-heading">
+        <div class="panel__head">
+          <h2 id="suspects-heading">Suspects</h2>
+          <p class="muted">Ask them anything in the chat. They answer only from their own statement, and one of them is lying.</p>
+        </div>
+        <div id="suspect-grid" class="suspect-grid"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="evidence-heading">
+        <div class="panel__head">
+          <h2 id="evidence-heading">Sealed files</h2>
+          <p class="draws">Files you can open: <strong id="draws">2 of 2 left</strong></p>
+        </div>
+        <div id="evidence-grid" class="evidence-grid"></div>
+      </section>
+
+      <section class="panel panel--accuse" aria-labelledby="accuse-heading">
+        <h2 id="accuse-heading">Accuse</h2>
+        <p class="muted">One accusation per case. The table's code checks it, not the AI.</p>
+        <div class="accuse-row">
+          <label for="accuse-select" class="visually-hidden">Suspect</label>
+          <select id="accuse-select"></select>
+          <button id="accuse-button" class="btn btn--danger" type="button">Accuse</button>
+        </div>
+        <div id="verdict" class="verdict" hidden></div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Interrogation room</h2>
+        <p>Sergeant Yoon passes your questions to the suspects and brings back their answers.</p>
+        <p class="assistant-note">Your messages and the case data go to the AI provider you choose in the settings below, on your own key. Mika's agent runs in this tab too: her site never sees your key. You confirm every file you open and your accusation.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still open files and accuse on the board.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <section class="how" aria-labelledby="how-heading">
+    <h2 id="how-heading">How the table works</h2>
+    <ol class="how__list">
+      <li><strong>The truth is code, not a prompt.</strong> Each case is built from its code by an open module. The suspects' agents get only their own statement sheet, and the liar's sheet has the same lines as everyone else's. No model is told who did it, so none can give it away. The four statements always leave two people who could have done it: you need a file to settle it.</li>
+      <li><strong>One suspect lives elsewhere.</strong> Mika Sato is an agent network on <a id="guest-link" href="#">her own site</a>. When you question her, the table asks your permission, loads her published network and runs it here in your tab. Her site's own code works out her statement from the case code. Only the case code and your question go to her agent, and your key never reaches her site.</li>
+      <li><strong>Two files, one accusation.</strong> Opening a file and accusing are site actions you confirm in the browser. The table's code refuses a third file and checks the accusation.</li>
+      <li><strong>Everything is public.</strong> <a href="open_table.network.json">open_table.network.json</a> · <a href="agent-manifest.json">agent-manifest.json</a> · <a href="js/case.js">case.js</a></li>
+    </ol>
+  </section>
+
+  <footer class="footer">
+    <p>Built for the Open Agentic Web Challenge, on the open agentic web specification (MVP Profile 0.3). Fictional people and places. No real game jam was harmed.</p>
+  </footer>
+</body>
+</html>
